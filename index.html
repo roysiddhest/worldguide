@@ -59,11 +59,12 @@
             background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
             color: white;
-            padding: 10px 16px;
-            border-radius: 6px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
             cursor: pointer;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
         }
@@ -83,14 +84,14 @@
             top: 20px;
             right: 20px;
             z-index: 1000;
-            display: flex;
+            width: 90px;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
             background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
             border-radius: 6px;
-            padding: 10px 16px;
-            font-size: 13px;
+            padding: 7px 9px;
+            font-size: 12px;
             font-weight: 500;
             backdrop-filter: blur(10px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
@@ -115,7 +116,7 @@
             color: white;
             font-size: 13px;
             font-weight: 500;
-            width: 52px; /* same as buttons min width */
+            width: 90%; /* same as buttons min width */
         }
 
         .search-input::placeholder {
@@ -321,7 +322,7 @@
         .europe { fill: #3498db; }
         .north-america { fill: #2ecc71; }
         .antarctica { fill: #fafafa; }
-        .south-america { fill: #f39c12; }
+        .south-america { fill: #eeba37; }
         .oceania { fill: #9b59b6; }
 
         .loading {
@@ -384,85 +385,128 @@
             font-size: 12px;
             color: #fff; /* match background */
         }
+            /* Recenter button: always circular, always "−" */
+#recenterBtn.recenter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
 
-        /* Enhanced mobile responsiveness */
-        @media (max-width: 768px) {
-            .map-title {
-                font-size: 20px;
-                top: 10px;
-            }
-            
-            .controls {
-                top: 50px;
-                right: 10px;
-                flex-direction: column;
-                gap: 5px;
-            }
-            
-            .search-container {
-                top: 10px;
-                right: 10px;
-                left: 10px;
-                width: calc(100% - 20px);
-            }
-            
-            .search-input {
-                width: 100%;
-            }
-            
-            .info-panel {
-                width: calc(100vw - 20px);
-                height: calc(100vh - 80px);
-                top: 70px;
-                left: 10px;
-                transform: translateY(100vh);
-                border-radius: 15px 15px 0 0;
-            }
-            
-            .info-panel.show {
-                transform: translateY(0);
-            }
-            
-            .legend {
-                bottom: 10px;
-                left: 10px;
-                right: 10px;
-                width: calc(100% - 20px);
-            }
-            
-            .stats-panel {
-                bottom: 80px;
-                right: 10px;
-                width: calc(100% - 20px);
-            }
-        }
+@media (max-width: 768px) {
+    .map-title {
+        font-size: 14px;
+        top: 5px;
+        padding: 2px 5px;
+    }
 
-        /* Accessibility improvements */
-        @media (prefers-reduced-motion: reduce) {
-            .country, .control-btn, .search-input, .info-panel {
-                transition: none;
-            }
-        }
+    .controls {
+        top: 40px;
+        right: 5px;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-end;
+    }
 
-        /* Dark mode support */
-        @media (prefers-color-scheme: dark) {
-            .info-panel {
-                background: rgba(45, 45, 45, 0.97);
-                color: #e0e0e0;
-            }
-            
-            .country-name {
-                color: #fff;
-            }
-            
-            .info-label {
-                color: #ccc;
-            }
-            
-            .info-value {
-                color: #fff;
-            }
-        }
+    .search-container {
+        top: 5px;
+        right: 5px;
+        width: 80px;
+    }
+
+    .search-input {
+        width: 90%;
+        font-size: 12px;
+        padding: 3px 5px;
+        height: 10px;   /* search box height */
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+    /* Info button smaller circle */
+    #infoBtn,
+    .control-btn.info {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    /* specifically push recenter button further down */
+    .control-btn.recenter {
+        margin-top: 20px;
+    }
+
+    .info-panel {
+        width: calc(100vw - 20px);
+        height: 86vh;  
+        top: 40px;
+        left: 10px;
+        transform: translateY(100vh);
+        border-radius: 10px 10px 0 0;
+        padding: 8px;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .info-panel.show {
+        transform: translateY(0);
+    }
+
+    .legend {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        max-width: 25vw;
+        max-height: 25vh;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 8px;
+        padding: 5px;
+        overflow: auto;
+        transition: opacity 0.3s ease;
+    }
+
+    .stats-panel {
+        bottom: 70px;
+        right: 10px;
+        width: calc(100% - 20px);
+    }
+}
+
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    .country, .control-btn, .search-input, .info-panel {
+        transition: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .info-panel {
+        background: rgba(45, 45, 45, 0.97);
+        color: #e0e0e0;
+    }
+    
+    .country-name {
+        color: #fff;
+    }
+    
+    .info-label {
+        color: #ccc;
+    }
+    
+    .info-value {
+        color: #fff;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -475,7 +519,7 @@
         </div>
         
         <div class="controls">
-            <button class="control-btn" onclick="resetZoom()" title="Reset zoom level">Recenter</button>
+            <button class="control-btn" onclick="resetZoom()" title="Reset zoom level">-</button>
             <button id="infoButton" class="control-btn info-btn">i</button>
         </div>
         
@@ -495,7 +539,7 @@
                 <span>North America</span>
             </div>
             <div class="legend-item">
-                <div class="legend-color" style="background-color: #f39c12;"></div>
+                <div class="legend-color" style="background-color: #eeba37;"></div>
                 <span>South America</span>
             </div>
             <div class="legend-item">
@@ -507,7 +551,7 @@
                 <span>Africa</span>
             </div>
             <div class="legend-item">
-                <div class="legend-color" style="background-color: #e74c3c;"></div>
+                <div class="legend-color" style="background-color: #b13b2e;"></div>
                 <span>Asia</span>
             </div>
             <div class="legend-item">
@@ -4914,6 +4958,98 @@
                  economy: "Tourism, financial services, manufacturing, iGaming",
                  culture: "A unique blend of European and North African influences. Known for its historic architecture, vibrant festivals, and strong Catholic traditions."
              },
+             "Eritrea": {
+    capital: "Asmara",
+    population: "3.7 million (2024 est.)",
+    area: "117,600 km²",
+    gdp: "$2.3 billion (2023 est.)",
+    gdpPerCapita: "$610 (2023 est.)",
+    currency: "Nakfa (ERN)",
+    languages: "Tigrinya, Arabic, English",
+    government: "One-party presidential republic (de facto authoritarian state)",
+    president: "Isaias Afwerki",
+    primeMinister: "None",
+    founded: "1993 (independence from Ethiopia)",
+    region: "Africa",
+    hdi: "0.492 (Low) - Rank: 182",
+    democracyIndex: "1.95 (Authoritarian) - Rank: 155",
+    economicFreedom: "Not ranked (very limited data)",
+    landmarks: "Asmara Modernist Architecture, Dahlak Archipelago, Qohaito ruins",
+    climate: "Desert and semi-arid with cooler highlands",
+    history: "Colonized by Italy, later federated with and annexed by Ethiopia. Achieved independence in 1993 after a long armed struggle.",
+    economy: "Agriculture, mining (gold, copper, zinc), remittances",
+    culture: "Strong traditions in music, dance, and communal living. Cuisine influenced by Ethiopian and Middle Eastern flavors."
+},
+
+"Somalia": {
+    capital: "Mogadishu",
+    population: "17.6 million (2024 est.)",
+    area: "637,657 km²",
+    gdp: "$8.4 billion (2023 est.)",
+    gdpPerCapita: "$480 (2023 est.)",
+    currency: "Somali Shilling (SOS)",
+    languages: "Somali, Arabic",
+    government: "Federal parliamentary republic (fragile state)",
+    president: "Hassan Sheikh Mohamud",
+    primeMinister: "Hamza Abdi Barre",
+    founded: "1960 (union of British Somaliland and Italian Somaliland)",
+    region: "Africa",
+    hdi: "0.361 (Low, among the lowest globally)",
+    democracyIndex: "2.46 (Authoritarian) - Rank: 152",
+    economicFreedom: "Not ranked (informal economy dominant)",
+    landmarks: "Mogadishu Cathedral ruins, Laas Geel cave paintings, Berbera beaches",
+    climate: "Arid to semi-arid, hot with periodic droughts",
+    history: "Experienced colonial partition, independence in 1960, dictatorship under Siad Barre, and ongoing conflict since 1991.",
+    economy: "Livestock, agriculture, remittances, informal trade",
+    culture: "Rich oral poetry, Islamic traditions, nomadic heritage, strong clan structures."
+},
+
+"Somaliland": {
+    capital: "Hargeisa",
+    population: "5.7 million (2024 est.)",
+    area: "176,120 km²",
+    gdp: "$2.5 billion (2023 est.)",
+    gdpPerCapita: "$440 (2023 est.)",
+    currency: "Somaliland Shilling (SLSH)",
+    languages: "Somali, Arabic, English",
+    government: "Unrecognized self-declared republic (democratic system)",
+    president: "Muse Bihi Abdi",
+    primeMinister: "None",
+    founded: "1991 (self-declared independence from Somalia)",
+    region: "Africa",
+    hdi: "Not officially ranked (estimated similar to Somalia)",
+    democracyIndex: "5.0 (Hybrid regime, relatively democratic compared to region)",
+    economicFreedom: "Not ranked",
+    landmarks: "Laas Geel cave paintings, Hargeisa War Memorial, Berbera Port",
+    climate: "Semi-arid to arid, with cooler highlands inland",
+    history: "Former British protectorate, gained independence briefly in 1960 before uniting with Somalia. Declared independence after Somalia’s collapse in 1991 but remains internationally unrecognized.",
+    economy: "Livestock, trade through Berbera Port, remittances, small-scale agriculture",
+    culture: "Somali traditions with a strong sense of distinct national identity, vibrant poetry and music scene."
+},
+
+"Central African Republic": {
+    capital: "Bangui",
+    population: "5.9 million (2024 est.)",
+    area: "622,984 km²",
+    gdp: "$2.6 billion (2023 est.)",
+    gdpPerCapita: "$440 (2023 est.)",
+    currency: "Central African CFA franc (XAF)",
+    languages: "French, Sango",
+    government: "Unitary presidential republic (fragile state)",
+    president: "Faustin-Archange Touadéra",
+    primeMinister: "Félix Moloua",
+    founded: "1960 (independence from France)",
+    region: "Africa",
+    hdi: "0.404 (Low) - Rank: 188",
+    democracyIndex: "1.52 (Authoritarian) - Rank: 164",
+    economicFreedom: "49.0 (Repressed) - Rank: 169",
+    landmarks: "Dzanga-Sangha National Park, Boali Waterfalls, Notre-Dame of Bangui Cathedral",
+    climate: "Tropical, hot and humid with rainy and dry seasons",
+    history: "Colonial rule by France, independence in 1960, plagued by coups, instability, and ongoing armed conflict.",
+    economy: "Agriculture (subsistence farming), diamonds, timber, international aid",
+    culture: "Ethnically diverse with over 80 groups, music and dance integral, oral traditions strong."
+},
+
              "Grenada": {
                  capital: "Saint George's",
                  population: "126,000 (2024 est.)",
@@ -5264,11 +5400,55 @@ function resetZoom() {
         d3.zoomIdentity
     );
 }
+// --- Legend + Info panel toggle that just works ---
 
-function toggleLegend() {
-    const legend = document.getElementById("legend");
-    legend.style.display = legend.style.display === "none" ? "block" : "none";
+function getLegendEl() {
+  return document.querySelector('.legend') || document.getElementById('legend');
 }
+function toggleInfoPanel(show) {
+    const infoPanel = document.querySelector('.info-panel');
+    const legend = document.querySelector('.legend');
+    const tooltip = document.querySelector('#tooltip'); // exact match
+
+    if (show) {
+        infoPanel.classList.add('show');
+        if (legend) legend.style.display = 'none';
+        if (tooltip) {
+            tooltip.style.display = 'none';  // hide tooltip when panel opens
+        }
+    } else {
+        infoPanel.classList.remove('show');
+        if (legend) legend.style.display = '';
+        if (tooltip) {
+            tooltip.style.display = '';      // restore tooltip when panel closes
+        }
+    }
+}
+
+
+
+// Hook up buttons + keep legend in sync even if other code toggles the class
+function initInfoPanelControls() {
+  const panel  = document.querySelector('.info-panel');
+  const legend = getLegendEl();
+
+  // Click handlers (use whichever selector exists in your DOM)
+  const infoBtn  = document.querySelector('#infoBtn, .info-btn, .control-btn.info');
+  const closeBtn = document.querySelector('.info-panel .close, .info-panel .close-btn, .info-panel [data-action="close-info"]');
+
+  // If the panel starts open, hide legend
+  if (panel && panel.classList.contains('show') && legend) legend.style.display = 'none';
+
+  // Fallback: react to any future class changes from other code
+  if (panel) {
+    const mo = new MutationObserver(() => {
+      if (legend) legend.style.display = panel.classList.contains('show') ? 'none' : '';
+    });
+    mo.observe(panel, { attributes: true, attributeFilter: ['class'] });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initInfoPanelControls);
 
 
 function showTooltip(event, d) {
@@ -5426,9 +5606,7 @@ function closeInfoPanel() {
 
 // Load and render the world map - using your working data sources
 const dataSources = [
-    "https://cdn.jsdelivr.net/npm/world-atlas@1/countries-110m.json",
-    "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson",
-    "https://unpkg.com/world-atlas@1/countries-110m.json"
+    "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson"
 ];
 
 // Add loading progress function
@@ -5442,7 +5620,7 @@ function showLoadingProgress(progress) {
 async function loadWorldMap() {
     for (let i = 0; i < dataSources.length; i++) {
         try {
-            showLoadingProgress((i + 1) / dataSources.length * 0.5);
+            showLoadingProgress((i + 1) / dataSources.length);
             
             if (dataSources[i].includes('world-atlas')) {
                 // Handle TopoJSON format
@@ -5488,6 +5666,7 @@ function renderMap(world) {
             event.stopPropagation();
             const countryName = d.properties.NAME || d.properties.NAME_EN || d.properties.name || 'Unknown';
             showCountryInfo(countryName);
+             d3.select("#tooltip").style("display", "none");
             
             // Zoom to country
             const bounds = path.bounds(d);
@@ -5502,55 +5681,6 @@ function renderMap(world) {
                 .duration(750)
                 .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
         });
-}
-
-function createFallbackMap() {
-    const loadingElement = document.querySelector('.loading');
-    if (loadingElement) {
-        loadingElement.style.display = 'none';
-    }
-    
-    // Create a simple fallback map with basic shapes
-    const fallbackCountries = [
-        { name: "USA", x: 100, y: 200, width: 200, height: 100, region: "north-america" },
-        { name: "Canada", x: 100, y: 100, width: 200, height: 80, region: "north-america" },
-        { name: "Brazil", x: 200, y: 350, width: 120, height: 150, region: "south-america" },
-        { name: "Russia", x: 400, y: 100, width: 300, height: 120, region: "asia" },
-        { name: "China", x: 500, y: 220, width: 150, height: 100, region: "asia" },
-        { name: "India", x: 480, y: 280, width: 80, height: 80, region: "asia" },
-        { name: "Australia", x: 600, y: 450, width: 120, height: 80, region: "oceania" },
-        { name: "Germany", x: 370, y: 180, width: 40, height: 40, region: "europe" },
-        { name: "France", x: 340, y: 190, width: 35, height: 40, region: "europe" },
-        { name: "United Kingdom", x: 320, y: 170, width: 30, height: 35, region: "europe" }
-    ];
-
-    g.selectAll(".fallback-country")
-        .data(fallbackCountries)
-        .enter().append("rect")
-        .attr("class", d => `country fallback-country ${d.region}`)
-        .attr("x", d => d.x)
-        .attr("y", d => d.y)
-        .attr("width", d => d.width)
-        .attr("height", d => d.height)
-        .attr("rx", 5)
-        .on("mouseover", function(event, d) {
-            showTooltip(event, { properties: { NAME: d.name } });
-        })
-        .on("mouseout", hideTooltip)
-        .on("click", function(event, d) {
-            event.stopPropagation();
-            showCountryInfo(d.name);
-        });
-
-    // Add a notice about the fallback map
-    g.append("text")
-        .attr("x", width / 2)
-        .attr("y", 50)
-        .attr("text-anchor", "middle")
-        .attr("fill", "white")
-        .attr("font-size", "14px")
-        .attr("opacity", 0.8)
-        .text("Simplified map view (detailed map data unavailable)");
 }
 
 
